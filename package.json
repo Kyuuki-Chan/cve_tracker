@@ -1,0 +1,11 @@
+{
+  "name": "cve-tracker",
+  "version": "2.0.0",
+  "description": "CVE & EOL Tracker pour intégrateurs",
+  "main": "main.js",
+  "scripts": { "start": "electron ." },
+  "dependencies": {
+    "electron": "^28.0.0",
+    "node-fetch": "^2.7.0"
+  }
+}

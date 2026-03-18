@@ -1,0 +1,17 @@
+site_name: CVE Tracker — Rapport de sécurité
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: indigo
+    accent: blue
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - content.code.copy
+plugins:
+  - search
+nav:
+  - Accueil: index.md
+  - Applications:
+    - ODRS: apps/odrs.md

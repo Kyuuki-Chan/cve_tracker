@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CVE Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-name">CVE<span class="brand-accent">Tracker</span></span>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-label">Projets</span>
+      <button id="btn-add" class="btn-add"><span>+</span> Ajouter une app</button>
+      <div id="path-form" class="path-form hidden">
+        <input id="path-input" placeholder="/Users/moi/projets/monapp" />
+        <button id="btn-path-go">→</button>
+      </div>
+    </div>
+
+    <div id="app-list" class="app-list"></div>
+
+    <div class="sidebar-footer">
+      <button id="btn-export-all" class="btn-export-all">📄 Exporter tout</button>
+      <div class="legend-item"><span class="dot ok"></span> OK — aucune CVE</div>
+      <div class="legend-item"><span class="dot nok"></span> NOK — CVE détectée</div>
+      <div class="legend-item"><span class="dot eol"></span> EOL — fin de support</div>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div id="welcome" class="welcome">
+      <div class="welcome-glyph">⬡</div>
+      <h2>Surveillance CVE &amp; EOL</h2>
+      <p>Ajoute un dossier application pour analyser<br>ses dépendances et runtimes.</p>
+      <button id="btn-welcome-add" class="btn-cta">Ajouter une application</button>
+    </div>
+
+    <div id="app-view" class="app-view hidden">
+      <div class="app-header">
+        <div>
+          <h1 id="app-title"></h1>
+          <div id="app-path" class="app-path"></div>
+        </div>
+        <div id="app-summary" class="app-summary"></div>
+      </div>
+
+      <div id="loading-bar" class="loading-bar hidden">
+        <div class="loading-bar-inner"></div>
+        <span id="loading-msg">Scan en cours…</span>
+      </div>
+
+      <section id="runtimes-section" class="section hidden">
+        <h2 class="section-title">🔧 Runtimes &amp; Langages</h2>
+        <div id="runtimes-grid" class="runtimes-grid"></div>
+      </section>
+
+      <section id="packages-section" class="section hidden">
+        <div class="packages-header">
+          <h2 class="section-title">📦 Dépendances</h2>
+          <div class="pkg-filters">
+            <button class="filter-btn active" data-filter="all">Tout</button>
+            <button class="filter-btn" data-filter="nok">NOK</button>
+            <button class="filter-btn" data-filter="ok">OK</button>
+          </div>
+        </div>
+        <div id="packages-table" class="packages-table"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="tooltip" id="tooltip">
+    <div class="tooltip-id"></div>
+    <div class="tooltip-summary"></div>
+    <div class="tooltip-sev"></div>
+    <div class="tooltip-fix"></div>
+  </div>
+
+  <script src="parsers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
